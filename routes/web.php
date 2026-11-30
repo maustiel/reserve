@@ -1,8 +1,10 @@
 <?php
 
+use App\Http\Controllers\Borrower\LoanController;
 use App\Http\Controllers\Borrower\LoanRequestController;
 use App\Http\Controllers\Manager\BorrowerController;
 use App\Http\Controllers\Manager\EquipmentController;
+use App\Http\Controllers\Manager\HandoverController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'Welcome')->name('home');
@@ -28,6 +30,15 @@ Route::middleware(['auth', 'role:manager'])->prefix('manager')->name('manager.')
     Route::post('/borrowers', [BorrowerController::class, 'store'])->name('borrowers.store');
 });
 
+// --- Routes Suivi & Remise (Maurin) ---
+Route::middleware(['auth', 'role:borrower'])->prefix('borrower')->name('borrower.')->group(function () {
+    Route::get('/loans', [LoanController::class, 'index'])->name('loans.index');
+});
+
+Route::middleware(['auth', 'role:manager'])->prefix('manager')->name('manager.')->group(function () {
+    Route::get('/handovers', [HandoverController::class, 'index'])->name('handovers.index');
+    Route::post('/handovers/{loan}', [HandoverController::class, 'store'])->name('handovers.store');
+});
 // --- Routes Demandes de prêt (Sara) ---
 Route::middleware(['auth', 'role:borrower'])->prefix('borrower')->name('borrower.')->group(function () {
     Route::get('/catalog', [LoanRequestController::class, 'index'])->name('catalog.index');

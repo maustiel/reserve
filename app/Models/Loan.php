@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Carbon;
 
 class Loan extends Model
 {
@@ -37,5 +38,10 @@ class Loan extends Model
     public function inspections(): HasMany
     {
         return $this->hasMany(Inspection::class);
+    }
+
+    public function isOverdue(): bool
+    {
+        return $this->status === 'active' && Carbon::parse($this->due_at)->endOfDay()->isPast();
     }
 }
