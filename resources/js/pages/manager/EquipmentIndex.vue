@@ -103,7 +103,15 @@ function markOutOfService(item: EquipmentItem): void {
     <Head title="Inventaire de la réserve" />
 
     <div class="mx-auto max-w-6xl space-y-8 p-6">
-        <h1 class="text-2xl font-bold">Inventaire de la réserve</h1>
+        <div class="flex flex-wrap items-center justify-between gap-4">
+            <h1 class="text-2xl font-bold">Inventaire de la réserve</h1>
+            <a
+                href="/manager/equipment/export"
+                class="rounded border bg-white px-4 py-2 text-sm font-medium hover:bg-gray-100"
+            >
+                Exporter en CSV
+            </a>
+        </div>
 
         <!-- Formulaire Ajout / Modification -->
         <form

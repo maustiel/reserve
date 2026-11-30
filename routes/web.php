@@ -5,6 +5,7 @@ use App\Http\Controllers\Borrower\LoanRequestController;
 use App\Http\Controllers\Manager\BorrowerController;
 use App\Http\Controllers\Manager\DashboardController;
 use App\Http\Controllers\Manager\EquipmentController;
+use App\Http\Controllers\Manager\EquipmentExportController;
 use App\Http\Controllers\Manager\HandoverController;
 use App\Http\Controllers\Manager\LoanReturnController;
 use App\Http\Controllers\Manager\LoanSheetController;
@@ -57,6 +58,21 @@ Route::middleware(['auth', 'role:manager'])->prefix('manager')->name('manager.')
 Route::middleware(['auth', 'role:manager'])->prefix('manager')->name('manager.')->group(function () {
     Route::get('/returns', [LoanReturnController::class, 'index'])->name('returns.index');
     Route::post('/returns/{loan}', [LoanReturnController::class, 'store'])->name('returns.store');
+});
+
+// --- Routes Export CSV (Sara) ---
+Route::middleware(['auth', 'role:manager'])->prefix('manager')->name('manager.')->group(function () {
+    Route::get('/equipment/export', [EquipmentExportController::class, 'export'])->name('equipment.export');
+});
+
+// --- Routes Fiches imprimables (Maurin) ---
+Route::middleware(['auth', 'role:manager'])->prefix('manager')->name('manager.')->group(function () {
+    Route::get('/loans', [LoanSheetController::class, 'index'])->name('loans.index');
+    Route::get('/loans/{loan}/sheet', [LoanSheetController::class, 'show'])->name('loans.sheet');
+
+}); // --- Routes Export CSV (Sara) ---
+Route::middleware(['auth', 'role:manager'])->prefix('manager')->name('manager.')->group(function () {
+    Route::get('/equipment/export', [EquipmentExportController::class, 'export'])->name('equipment.export');
 });
 
 // --- Routes Fiches imprimables (Maurin) ---
