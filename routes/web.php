@@ -63,6 +63,18 @@ Route::middleware(['auth', 'role:manager'])->prefix('manager')->name('manager.')
 // --- Routes Export CSV (Sara) ---
 Route::middleware(['auth', 'role:manager'])->prefix('manager')->name('manager.')->group(function () {
     Route::get('/equipment/export', [EquipmentExportController::class, 'export'])->name('equipment.export');
+});
+
+// --- Routes Fiches imprimables (Maurin) ---
+Route::middleware(['auth', 'role:manager'])->prefix('manager')->name('manager.')->group(function () {
+    Route::get('/loans', [LoanSheetController::class, 'index'])->name('loans.index');
+    Route::get('/loans/{loan}/sheet', [LoanSheetController::class, 'show'])->name('loans.sheet');
+    
+});// --- Routes Export CSV (Sara) ---
+Route::middleware(['auth', 'role:manager'])->prefix('manager')->name('manager.')->group(function () {
+    Route::get('/equipment/export', [EquipmentExportController::class, 'export'])->name('equipment.export');
+});
+
 // --- Routes Fiches imprimables (Maurin) ---
 Route::middleware(['auth', 'role:manager'])->prefix('manager')->name('manager.')->group(function () {
     Route::get('/loans', [LoanSheetController::class, 'index'])->name('loans.index');
