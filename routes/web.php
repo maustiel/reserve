@@ -7,6 +7,7 @@ use App\Http\Controllers\Manager\DashboardController;
 use App\Http\Controllers\Manager\EquipmentController;
 use App\Http\Controllers\Manager\HandoverController;
 use App\Http\Controllers\Manager\LoanReturnController;
+use App\Http\Controllers\Manager\LoanSheetController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'Welcome')->name('home');
@@ -56,6 +57,12 @@ Route::middleware(['auth', 'role:manager'])->prefix('manager')->name('manager.')
 Route::middleware(['auth', 'role:manager'])->prefix('manager')->name('manager.')->group(function () {
     Route::get('/returns', [LoanReturnController::class, 'index'])->name('returns.index');
     Route::post('/returns/{loan}', [LoanReturnController::class, 'store'])->name('returns.store');
+});
+
+// --- Routes Fiches imprimables (Maurin) ---
+Route::middleware(['auth', 'role:manager'])->prefix('manager')->name('manager.')->group(function () {
+    Route::get('/loans', [LoanSheetController::class, 'index'])->name('loans.index');
+    Route::get('/loans/{loan}/sheet', [LoanSheetController::class, 'show'])->name('loans.sheet');
 });
 
 require __DIR__.'/settings.php';
