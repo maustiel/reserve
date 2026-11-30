@@ -5,6 +5,7 @@ use App\Http\Controllers\Borrower\LoanRequestController;
 use App\Http\Controllers\Manager\BorrowerController;
 use App\Http\Controllers\Manager\EquipmentController;
 use App\Http\Controllers\Manager\HandoverController;
+use App\Http\Controllers\Manager\LoanReturnController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'Welcome')->name('home');
@@ -43,6 +44,12 @@ Route::middleware(['auth', 'role:manager'])->prefix('manager')->name('manager.')
 Route::middleware(['auth', 'role:borrower'])->prefix('borrower')->name('borrower.')->group(function () {
     Route::get('/catalog', [LoanRequestController::class, 'index'])->name('catalog.index');
     Route::post('/loans', [LoanRequestController::class, 'store'])->name('loans.store');
+});
+
+// --- Routes Retours et Constats (Sara) ---
+Route::middleware(['auth', 'role:manager'])->prefix('manager')->name('manager.')->group(function () {
+    Route::get('/returns', [LoanReturnController::class, 'index'])->name('returns.index');
+    Route::post('/returns/{loan}', [LoanReturnController::class, 'store'])->name('returns.store');
 });
 
 require __DIR__.'/settings.php';
