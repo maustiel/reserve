@@ -2,20 +2,13 @@
 import { Head, Link, usePage } from '@inertiajs/vue3';
 import { computed } from 'vue';
 
-interface AuthUser {
-    name: string;
-    role: string;
-}
-
 defineProps<{
     availableCount: number;
     categoriesCount: number;
 }>();
 
 const page = usePage();
-const user = computed<AuthUser | null>(
-    () => (page.props.auth as { user?: AuthUser } | undefined)?.user ?? null,
-);
+const user = computed(() => page.props.auth?.user ?? null);
 </script>
 
 <template>
