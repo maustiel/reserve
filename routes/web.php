@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Borrower\LoanRequestController;
 use App\Http\Controllers\Manager\BorrowerController;
 use App\Http\Controllers\Manager\EquipmentController;
 use Illuminate\Support\Facades\Route;
@@ -26,4 +27,11 @@ Route::middleware(['auth', 'role:manager'])->prefix('manager')->name('manager.')
     Route::get('/borrowers', [BorrowerController::class, 'index'])->name('borrowers.index');
     Route::post('/borrowers', [BorrowerController::class, 'store'])->name('borrowers.store');
 });
+
+// --- Routes Demandes de prêt (Sara) ---
+Route::middleware(['auth', 'role:borrower'])->prefix('borrower')->name('borrower.')->group(function () {
+    Route::get('/catalog', [LoanRequestController::class, 'index'])->name('catalog.index');
+    Route::post('/loans', [LoanRequestController::class, 'store'])->name('loans.store');
+});
+
 require __DIR__.'/settings.php';
