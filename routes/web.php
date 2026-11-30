@@ -8,6 +8,7 @@ use App\Http\Controllers\Manager\EquipmentController;
 use App\Http\Controllers\Manager\EquipmentExportController;
 use App\Http\Controllers\Manager\HandoverController;
 use App\Http\Controllers\Manager\LoanReturnController;
+use App\Http\Controllers\Manager\LoanSheetController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'Welcome')->name('home');
@@ -62,6 +63,10 @@ Route::middleware(['auth', 'role:manager'])->prefix('manager')->name('manager.')
 // --- Routes Export CSV (Sara) ---
 Route::middleware(['auth', 'role:manager'])->prefix('manager')->name('manager.')->group(function () {
     Route::get('/equipment/export', [EquipmentExportController::class, 'export'])->name('equipment.export');
+// --- Routes Fiches imprimables (Maurin) ---
+Route::middleware(['auth', 'role:manager'])->prefix('manager')->name('manager.')->group(function () {
+    Route::get('/loans', [LoanSheetController::class, 'index'])->name('loans.index');
+    Route::get('/loans/{loan}/sheet', [LoanSheetController::class, 'show'])->name('loans.sheet');
 });
 
 require __DIR__.'/settings.php';
