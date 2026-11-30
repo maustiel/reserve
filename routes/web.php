@@ -9,9 +9,25 @@ use App\Http\Controllers\Manager\EquipmentExportController;
 use App\Http\Controllers\Manager\HandoverController;
 use App\Http\Controllers\Manager\LoanReturnController;
 use App\Http\Controllers\Manager\LoanSheetController;
+use App\Models\Category;
+use App\Models\Equipment;
 use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
+use Inertia\Response;
 
-Route::inertia('/', 'Welcome')->name('home');
+Route::get('/', function (): Response {
+    $availableCount = Equipment::query()
+        ->whereIn('condition', ['good', 'worn'])
+        ->whereDoesntHave('openLoan')
+        ->count();
+
+    return Inertia::render('public/Home', [
+        'availableCount' => $availableCount,
+        'categoriesCount' => Category::query()->count(),
+    ]);
+})->name('home');
+
+// Route::inertia('/', 'Welcome')->name('home');
 
 Route::inertia('mentions-legales', 'public/Legal')->name('legal');
 
