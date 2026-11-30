@@ -3,6 +3,7 @@
 use App\Http\Controllers\Borrower\LoanController;
 use App\Http\Controllers\Borrower\LoanRequestController;
 use App\Http\Controllers\Manager\BorrowerController;
+use App\Http\Controllers\Manager\DashboardController;
 use App\Http\Controllers\Manager\EquipmentController;
 use App\Http\Controllers\Manager\HandoverController;
 use Illuminate\Support\Facades\Route;
@@ -45,4 +46,9 @@ Route::middleware(['auth', 'role:borrower'])->prefix('borrower')->name('borrower
     Route::post('/loans', [LoanRequestController::class, 'store'])->name('loans.store');
 });
 
+// --- Routes Tableau de bord & Prolongation (Maurin) ---
+Route::middleware(['auth', 'role:manager'])->prefix('manager')->name('manager.')->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::post('/loans/{loan}/extend', [DashboardController::class, 'extend'])->name('loans.extend');
+});
 require __DIR__.'/settings.php';
