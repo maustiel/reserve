@@ -11,6 +11,9 @@ use App\Http\Controllers\Manager\LoanReturnController;
 use App\Http\Controllers\Manager\LoanSheetController;
 use App\Models\Category;
 use App\Models\Equipment;
+use App\Models\User;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -27,15 +30,19 @@ Route::get('/', function (): Response {
     ]);
 })->name('home');
 
-// Route::inertia('/', 'Welcome')->name('home');
-
 Route::inertia('mentions-legales', 'public/Legal')->name('legal');
-
-Route::middleware(['auth', 'verified'])->group(function () {
-    Route::inertia('dashboard', 'Dashboard')->name('dashboard');
-});
-
 Route::inertia('a-propos', 'public/About')->name('about');
+
+// --- Redirection tableau de bord selon le rôle ---
+Route::get('/dashboard', function (Request $request): RedirectResponse {
+    $user = $request->user();
+
+    if ($user instanceof User && $user->role === 'manager') {
+        return redirect()->route('manager.dashboard');
+    }
+
+    return redirect()->route('borrower.catalog.index');
+})->middleware(['auth'])->name('dashboard');
 
 // --- Routes Inventaire (Sara) ---
 Route::middleware(['auth', 'role:manager'])->prefix('manager')->name('manager.')->group(function () {
@@ -59,6 +66,7 @@ Route::middleware(['auth', 'role:manager'])->prefix('manager')->name('manager.')
     Route::get('/handovers', [HandoverController::class, 'index'])->name('handovers.index');
     Route::post('/handovers/{loan}', [HandoverController::class, 'store'])->name('handovers.store');
 });
+
 // --- Routes Demandes de prêt (Sara) ---
 Route::middleware(['auth', 'role:borrower'])->prefix('borrower')->name('borrower.')->group(function () {
     Route::get('/catalog', [LoanRequestController::class, 'index'])->name('catalog.index');
@@ -70,6 +78,7 @@ Route::middleware(['auth', 'role:manager'])->prefix('manager')->name('manager.')
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::post('/loans/{loan}/extend', [DashboardController::class, 'extend'])->name('loans.extend');
 });
+
 // --- Routes Retours et Constats (Sara) ---
 Route::middleware(['auth', 'role:manager'])->prefix('manager')->name('manager.')->group(function () {
     Route::get('/returns', [LoanReturnController::class, 'index'])->name('returns.index');
@@ -77,16 +86,6 @@ Route::middleware(['auth', 'role:manager'])->prefix('manager')->name('manager.')
 });
 
 // --- Routes Export CSV (Sara) ---
-Route::middleware(['auth', 'role:manager'])->prefix('manager')->name('manager.')->group(function () {
-    Route::get('/equipment/export', [EquipmentExportController::class, 'export'])->name('equipment.export');
-});
-
-// --- Routes Fiches imprimables (Maurin) ---
-Route::middleware(['auth', 'role:manager'])->prefix('manager')->name('manager.')->group(function () {
-    Route::get('/loans', [LoanSheetController::class, 'index'])->name('loans.index');
-    Route::get('/loans/{loan}/sheet', [LoanSheetController::class, 'show'])->name('loans.sheet');
-
-}); // --- Routes Export CSV (Sara) ---
 Route::middleware(['auth', 'role:manager'])->prefix('manager')->name('manager.')->group(function () {
     Route::get('/equipment/export', [EquipmentExportController::class, 'export'])->name('equipment.export');
 });
