@@ -60,6 +60,7 @@ function applyFilters(): void {
 
 function startEdit(item: EquipmentItem): void {
     editingId.value = item.id;
+    form.clearErrors();
     form.inventory_code = item.inventory_code;
     form.category_id = item.category_id;
     form.name = item.name;
@@ -67,8 +68,9 @@ function startEdit(item: EquipmentItem): void {
     form.location = item.location;
     form.default_accessories = item.default_accessories ?? '';
     form.notes = item.notes ?? '';
-}
 
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 function resetForm(): void {
     editingId.value = null;
     form.reset();
@@ -103,25 +105,39 @@ function markOutOfService(item: EquipmentItem): void {
     <Head title="Inventaire de la réserve" />
 
     <div class="mx-auto max-w-6xl space-y-6 p-6">
-        <div class="flex items-center justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-4">
             <h1 class="text-2xl font-bold">Inventaire de la réserve</h1>
-            <Link href="/manager/dashboard" class="text-sm underline"
-                >← Retour au tableau de bord</Link
-            >
 
-            <a
-                href="/manager/equipment/export"
-                class="rounded border bg-white px-4 py-2 text-sm font-medium hover:bg-gray-100"
-            >
-                Exporter en CSV
-            </a>
+            <div class="flex flex-wrap items-center gap-2">
+                <Link
+                    href="/manager/dashboard"
+                    class="rounded border px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100"
+                >
+                    ← Retour au tableau de bord
+                </Link>
+
+                <a
+                    href="/manager/equipment/export"
+                    class="rounded border bg-white px-3 py-1.5 text-sm font-medium text-pink-700 hover:bg-gray-100"
+                >
+                    Exporter en CSV
+                </a>
+            </div>
         </div>
 
         <!-- Formulaire Ajout / Modification -->
         <form
             class="grid grid-cols-1 gap-4 rounded border p-4 md:grid-cols-3"
+            :class="editingId ? 'border-amber-400 bg-amber-50' : ''"
             @submit.prevent="submit"
         >
+            <p
+                v-if="editingId"
+                class="text-sm font-semibold text-amber-800 md:col-span-3"
+            >
+                Modification de l'appareil {{ form.inventory_code }}
+            </p>
+
             <div>
                 <label class="block text-sm font-medium">N° inventaire</label>
                 <input
@@ -295,7 +311,7 @@ function markOutOfService(item: EquipmentItem): void {
                         <div class="flex gap-2">
                             <button
                                 type="button"
-                                class="underline"
+                                class="cursor-pointer underline"
                                 @click="startEdit(item)"
                             >
                                 Modifier
@@ -303,7 +319,7 @@ function markOutOfService(item: EquipmentItem): void {
                             <button
                                 v-if="item.condition !== 'out_of_service'"
                                 type="button"
-                                class="text-red-600 underline"
+                                class="cursor-pointer text-red-600 underline"
                                 @click="markOutOfService(item)"
                             >
                                 Hors service

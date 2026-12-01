@@ -94,9 +94,12 @@ function submit(): void {
     <div class="mx-auto max-w-6xl space-y-6 p-6">
         <div class="flex items-center justify-between">
             <h1 class="text-2xl font-bold">Retour de matériels</h1>
-            <Link href="/manager/dashboard" class="text-sm underline"
-                >← Retour au tableau de bord</Link
+            <Link
+                href="/manager/dashboard"
+                class="rounded border px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100"
             >
+                ← Retour au tableau de bord
+            </Link>
         </div>
 
         <!-- Comparaison côte à côte Départ / Retour -->
