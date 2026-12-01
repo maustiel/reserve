@@ -30,5 +30,8 @@ test('la page d accueil affiche le nombre d appareils disponibles', function () 
                 ->component('public/Home')
                 ->where('availableCount', 1)
                 ->where('categoriesCount', 1)
+                ->has('featuredEquipment', 1)
+                ->where('featuredEquipment.0.inventory_code', 'CAM-01')
+                ->where('featuredEquipment.0.category', 'Caméra')
         );
 });
