@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Head, useForm } from '@inertiajs/vue3';
+import { Head, Link, useForm } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 
 interface Inspection {
@@ -91,8 +91,13 @@ function submit(): void {
 <template>
     <Head title="Retours et constats" />
 
-    <div class="mx-auto max-w-6xl space-y-8 p-6">
-        <h1 class="text-2xl font-bold">Retours de matériel</h1>
+    <div class="mx-auto max-w-6xl space-y-6 p-6">
+        <div class="flex items-center justify-between">
+            <h1 class="text-2xl font-bold">Retour de matériels</h1>
+            <Link href="/manager/dashboard" class="text-sm underline"
+                >← Retour au tableau de bord</Link
+            >
+        </div>
 
         <!-- Comparaison côte à côte Départ / Retour -->
         <div

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Head, router, useForm } from '@inertiajs/vue3';
+import { Head, Link, router, useForm } from '@inertiajs/vue3';
 import { ref } from 'vue';
 
 interface Category {
@@ -58,9 +58,25 @@ function submit(): void {
 
 <template>
     <Head title="Catalogue de la réserve" />
+    <div class="space-y-6 p-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+            <h1 class="text-2xl font-bold">Catalogue du matériel</h1>
 
-    <div class="mx-auto max-w-6xl space-y-6 p-6">
-        <h1 class="text-2xl font-bold">Catalogue du matériel</h1>
+            <div class="flex flex-wrap items-center gap-2">
+                <Link
+                    href="/borrower/loans"
+                    class="rounded bg-black px-3 py-1.5 text-sm font-medium text-white hover:bg-gray-800"
+                >
+                    Mes prêts →
+                </Link>
+                <Link
+                    href="/"
+                    class="rounded border px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100"
+                >
+                    ← Retour au site web
+                </Link>
+            </div>
+        </div>
 
         <!-- Filtre catégorie -->
         <div>

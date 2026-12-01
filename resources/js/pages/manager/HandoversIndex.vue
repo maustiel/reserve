@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Head, useForm } from '@inertiajs/vue3';
+import { Head, Link, useForm } from '@inertiajs/vue3';
 import { ref } from 'vue';
 
 interface PendingLoan {
@@ -71,11 +71,15 @@ function submit(): void {
 <template>
     <Head title="Remises en attente" />
 
-    <div class="mx-auto max-w-6xl space-y-8 p-6">
-        <h1 class="text-2xl font-bold">
-            Remises en attente (Constat de départ)
-        </h1>
-
+    <div class="mx-auto max-w-6xl space-y-6 p-6">
+        <div class="flex items-center justify-between">
+            <h1 class="text-2xl font-bold">
+                Remises en attentes(constat de départ)
+            </h1>
+            <Link href="/manager/dashboard" class="text-sm underline"
+                >← Retour au tableau de bord</Link
+            >
+        </div>
         <!-- Formulaire de constat de départ -->
         <form
             v-if="activeLoan"

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Head, router, useForm } from '@inertiajs/vue3';
+import { Head, Link, router, useForm } from '@inertiajs/vue3';
 import { ref } from 'vue';
 
 interface Category {
@@ -102,9 +102,13 @@ function markOutOfService(item: EquipmentItem): void {
 <template>
     <Head title="Inventaire de la réserve" />
 
-    <div class="mx-auto max-w-6xl space-y-8 p-6">
-        <div class="flex flex-wrap items-center justify-between gap-4">
+    <div class="mx-auto max-w-6xl space-y-6 p-6">
+        <div class="flex items-center justify-between">
             <h1 class="text-2xl font-bold">Inventaire de la réserve</h1>
+            <Link href="/manager/dashboard" class="text-sm underline"
+                >← Retour au tableau de bord</Link
+            >
+
             <a
                 href="/manager/equipment/export"
                 class="rounded border bg-white px-4 py-2 text-sm font-medium hover:bg-gray-100"
