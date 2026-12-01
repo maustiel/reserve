@@ -42,13 +42,26 @@ function extendLoan(loanId: number): void {
 <template>
     <Head title="Tableau de bord — La Réserve" />
 
-    <div class="space-y-6 p-6">
-        <div class="flex flex-wrap items-center justify-between gap-4">
-            <h1 class="text-2xl font-bold">Tableau de bord</h1>
+    <div class="w-full space-y-8 p-6 text-ifosup-gray-700">
+        <!-- En-tête -->
+        <div
+            class="flex flex-wrap items-center justify-between gap-4 border-b border-ifosup-gray-200 pb-5"
+        >
+            <div>
+                <h1
+                    class="font-heading text-2xl font-bold text-ifosup-navy md:text-3xl"
+                >
+                    Tableau de
+                    <span class="text-ifosup-turquoise-dark">bord</span>
+                </h1>
+                <p class="mt-1 text-sm text-ifosup-gray-500">
+                    Vue d'ensemble des prêts et du matériel — Local A.04
+                </p>
+            </div>
 
             <Link
                 href="/"
-                class="rounded border px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100"
+                class="rounded-full border border-ifosup-gray-200 bg-white px-4 py-2 text-sm font-semibold text-ifosup-navy transition hover:border-ifosup-turquoise hover:bg-ifosup-gray-50"
             >
                 ← Retour au site web
             </Link>
@@ -58,143 +71,214 @@ function extendLoan(loanId: number): void {
         <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
             <Link
                 href="/manager/handovers"
-                class="block rounded border p-4 transition hover:border-gray-400 hover:bg-gray-50"
+                class="block rounded-2xl border border-t-4 border-ifosup-gray-200 border-t-ifosup-turquoise bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-ifosup-turquoise"
             >
-                <p class="text-sm text-gray-600">Demandes en attente</p>
-                <p class="text-2xl font-bold">{{ stats.pending_count }}</p>
-                <p class="mt-1 text-xs text-gray-500">Gérer les remises →</p>
+                <p class="text-xs font-semibold text-ifosup-gray-500">
+                    Demandes en attente
+                </p>
+                <p
+                    class="mt-2 font-heading text-3xl font-bold text-ifosup-navy"
+                >
+                    {{ stats.pending_count }}
+                </p>
+                <p
+                    class="mt-2 text-xs font-semibold text-ifosup-turquoise-dark"
+                >
+                    Gérer les remises →
+                </p>
             </Link>
 
             <Link
                 href="/manager/loans"
-                class="block rounded border p-4 transition hover:border-gray-400 hover:bg-gray-50"
+                class="block rounded-2xl border border-t-4 border-ifosup-gray-200 border-t-ifosup-navy bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-ifosup-navy"
             >
-                <p class="text-sm text-gray-600">Prêts en cours</p>
-                <p class="text-2xl font-bold">{{ stats.active_count }}</p>
-                <p class="mt-1 text-xs text-gray-500">Voir les fiches →</p>
+                <p class="text-xs font-semibold text-ifosup-gray-500">
+                    Prêts en cours
+                </p>
+                <p
+                    class="mt-2 font-heading text-3xl font-bold text-ifosup-navy"
+                >
+                    {{ stats.active_count }}
+                </p>
+                <p
+                    class="mt-2 text-xs font-semibold text-ifosup-turquoise-dark"
+                >
+                    Voir les fiches →
+                </p>
             </Link>
 
             <Link
                 href="/manager/returns"
-                class="block rounded border border-red-200 bg-red-50 p-4 transition hover:border-red-400 hover:bg-red-100"
+                class="block rounded-2xl border border-t-4 border-ifosup-red/40 border-t-ifosup-red bg-ifosup-pink/25 p-5 shadow-xs transition hover:-translate-y-0.5 hover:bg-ifosup-pink/40"
             >
-                <p class="text-sm text-red-700">Retards actuels</p>
-                <p class="text-2xl font-bold text-red-700">
+                <p class="text-xs font-semibold text-ifosup-red-dark">
+                    Retards actuels
+                </p>
+                <p
+                    class="mt-2 font-heading text-3xl font-bold text-ifosup-red-dark"
+                >
                     {{ stats.overdue_count }}
                 </p>
-                <p class="mt-1 text-xs text-red-600">Enregistrer un retour →</p>
+                <p class="mt-2 text-xs font-semibold text-ifosup-red-dark">
+                    Enregistrer un retour →
+                </p>
             </Link>
 
             <Link
                 href="/manager/equipment"
-                class="block rounded border p-4 transition hover:border-gray-400 hover:bg-gray-50"
+                class="block rounded-2xl border border-t-4 border-ifosup-gray-200 border-t-ifosup-yellow bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-ifosup-yellow"
             >
-                <p class="text-sm text-gray-600">Appareils hors service</p>
-                <p class="text-2xl font-bold">
+                <p class="text-xs font-semibold text-ifosup-gray-500">
+                    Appareils hors service
+                </p>
+                <p
+                    class="mt-2 font-heading text-3xl font-bold text-ifosup-navy"
+                >
                     {{ stats.out_of_service_count }}
                 </p>
-                <p class="mt-1 text-xs text-gray-500">Voir l'inventaire →</p>
+                <p
+                    class="mt-2 text-xs font-semibold text-ifosup-turquoise-dark"
+                >
+                    Voir l'inventaire →
+                </p>
             </Link>
         </div>
 
         <!-- Compteur de retards par catégorie -->
-        <div class="space-y-3">
-            <h2 class="text-lg font-semibold">Retards par catégorie</h2>
-            <div class="grid grid-cols-2 gap-3 md:grid-cols-3">
+        <section class="space-y-4 rounded-3xl bg-ifosup-gray-50 p-6">
+            <h2 class="font-heading text-lg font-bold text-ifosup-navy">
+                Retards par catégorie
+            </h2>
+
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
                 <div
                     v-for="cat in overdueByCategory"
                     :key="cat.category_id"
-                    class="flex items-center justify-between rounded border p-3"
+                    class="flex items-center justify-between rounded-2xl border bg-white p-4 shadow-xs"
                     :class="
-                        cat.overdue_count > 0 ? 'border-red-300 bg-red-50' : ''
+                        cat.overdue_count > 0
+                            ? 'border-ifosup-red/50 bg-ifosup-pink/20'
+                            : 'border-ifosup-gray-200'
                     "
                 >
                     <div>
-                        <p class="font-semibold">{{ cat.category_name }}</p>
-                        <p class="text-xs text-gray-600">
+                        <p class="font-heading font-bold text-ifosup-navy">
+                            {{ cat.category_name }}
+                        </p>
+                        <p class="text-xs text-ifosup-gray-500">
                             {{ cat.active_count }} prêt(s) actif(s)
                         </p>
                     </div>
                     <span
-                        class="font-bold"
+                        class="rounded-full px-3 py-1 text-xs font-bold"
                         :class="
                             cat.overdue_count > 0
-                                ? 'text-red-700'
-                                : 'text-green-700'
+                                ? 'bg-ifosup-red text-white'
+                                : 'bg-ifosup-turquoise/25 text-ifosup-turquoise-dark'
                         "
                     >
                         {{ cat.overdue_count }} retard(s)
                     </span>
                 </div>
             </div>
-        </div>
+        </section>
 
         <!-- Liste des prêts actifs & prolongation -->
-        <div class="space-y-3">
-            <h2 class="text-lg font-semibold">Prêts en cours</h2>
+        <section class="space-y-4">
+            <h2 class="font-heading text-lg font-bold text-ifosup-navy">
+                Prêts en cours
+            </h2>
 
-            <p v-if="activeLoans.length === 0" class="text-gray-600">
+            <p
+                v-if="activeLoans.length === 0"
+                class="rounded-2xl border border-ifosup-gray-200 bg-ifosup-gray-50 p-5 text-sm text-ifosup-gray-500"
+            >
                 Aucun prêt en cours pour le moment.
             </p>
 
-            <table
+            <div
                 v-else
-                class="w-full border-collapse border text-left text-sm"
+                class="overflow-x-auto rounded-2xl border border-ifosup-gray-200 bg-white shadow-xs"
             >
-                <thead>
-                    <tr class="bg-gray-100">
-                        <th class="border p-2">Fiche</th>
-                        <th class="border p-2">Catégorie</th>
-                        <th class="border p-2">Appareil</th>
-                        <th class="border p-2">Emprunteur</th>
-                        <th class="border p-2">Retour prévu</th>
-                        <th class="border p-2">Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr v-for="loan in activeLoans" :key="loan.id">
-                        <td class="border p-2 font-mono">
-                            {{ loan.reference }}
-                        </td>
-                        <td class="border p-2">{{ loan.category_name }}</td>
-                        <td class="border p-2 font-mono font-semibold">
-                            {{ loan.equipment_code }} —
-                            {{ loan.equipment_name }}
-                        </td>
-                        <td class="border p-2">{{ loan.borrower_name }}</td>
-                        <td class="border p-2">
-                            <span>{{ loan.due_at }}</span>
-                            <span
-                                v-if="loan.is_overdue"
-                                class="ml-2 font-semibold text-red-600"
-                                >En retard</span
+                <table class="w-full border-collapse text-left text-sm">
+                    <thead>
+                        <tr class="bg-ifosup-navy text-white">
+                            <th class="px-4 py-3 font-heading font-bold">
+                                Fiche
+                            </th>
+                            <th class="px-4 py-3 font-heading font-bold">
+                                Catégorie
+                            </th>
+                            <th class="px-4 py-3 font-heading font-bold">
+                                Appareil
+                            </th>
+                            <th class="px-4 py-3 font-heading font-bold">
+                                Emprunteur
+                            </th>
+                            <th class="px-4 py-3 font-heading font-bold">
+                                Retour prévu
+                            </th>
+                            <th class="px-4 py-3 font-heading font-bold">
+                                Action
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-ifosup-gray-200">
+                        <tr v-for="loan in activeLoans" :key="loan.id">
+                            <td
+                                class="px-4 py-3 font-mono text-xs font-bold text-ifosup-navy"
                             >
-                        </td>
-                        <td class="border p-2">
-                            <button
-                                v-if="!loan.is_overdue && !loan.extended_once"
-                                type="button"
-                                class="rounded border px-3 py-1 hover:bg-gray-100"
-                                @click="extendLoan(loan.id)"
+                                {{ loan.reference }}
+                            </td>
+                            <td class="px-4 py-3">{{ loan.category_name }}</td>
+                            <td
+                                class="px-4 py-3 font-mono font-semibold text-ifosup-navy"
                             >
-                                Prolonger ({{
-                                    loan.borrower_type === 'staff'
-                                        ? '+10j'
-                                        : '+5j'
-                                }})
-                            </button>
-                            <span
-                                v-else-if="loan.extended_once"
-                                class="text-xs text-gray-500"
-                                >Déjà prolongé</span
-                            >
-                            <span v-else class="text-xs text-red-600"
-                                >Retard (non prolongeable)</span
-                            >
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+                                {{ loan.equipment_code }} —
+                                {{ loan.equipment_name }}
+                            </td>
+                            <td class="px-4 py-3">{{ loan.borrower_name }}</td>
+                            <td class="px-4 py-3">
+                                <span>{{ loan.due_at }}</span>
+                                <span
+                                    v-if="loan.is_overdue"
+                                    class="ml-2 rounded-full bg-ifosup-pink/40 px-2.5 py-0.5 text-xs font-bold text-ifosup-red-dark"
+                                >
+                                    En retard
+                                </span>
+                            </td>
+                            <td class="px-4 py-3">
+                                <button
+                                    v-if="
+                                        !loan.is_overdue && !loan.extended_once
+                                    "
+                                    type="button"
+                                    class="rounded-full bg-ifosup-navy px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-ifosup-navy/90"
+                                    @click="extendLoan(loan.id)"
+                                >
+                                    Prolonger ({{
+                                        loan.borrower_type === 'staff'
+                                            ? '+10j'
+                                            : '+5j'
+                                    }})
+                                </button>
+                                <span
+                                    v-else-if="loan.extended_once"
+                                    class="text-xs text-ifosup-gray-500"
+                                >
+                                    Déjà prolongé
+                                </span>
+                                <span
+                                    v-else
+                                    class="text-xs font-semibold text-ifosup-red-dark"
+                                >
+                                    Retard (non prolongeable)
+                                </span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
     </div>
 </template>

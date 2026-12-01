@@ -2,6 +2,10 @@
 import { Head, Link, usePage } from '@inertiajs/vue3';
 import { computed } from 'vue';
 
+interface AuthUser {
+    name: string;
+}
+
 interface FeaturedEquipment {
     id: number;
     inventory_code: string;
@@ -17,7 +21,7 @@ defineProps<{
     featuredEquipment: FeaturedEquipment[];
 }>();
 
-const page = usePage();
+const page = usePage<{ auth?: { user?: AuthUser | null } }>();
 const user = computed(() => page.props.auth?.user ?? null);
 
 const conditionLabel = (condition: string): string => {
@@ -28,18 +32,53 @@ const conditionLabel = (condition: string): string => {
 <template>
     <Head title="La Réserve — Matériel pédagogique" />
 
-    <div class="flex min-h-screen flex-col bg-gray-50 text-gray-900">
-        <header class="border-b bg-white">
-            <div
-                class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4"
+    <div
+        class="relative flex min-h-screen flex-col overflow-x-hidden bg-white text-ifosup-gray-700"
+    >
+        <!-- Vague organique navy en haut à droite (style site IFOSUP) -->
+        <div
+            aria-hidden="true"
+            class="pointer-events-none absolute top-0 right-0 left-0 z-0 hidden overflow-hidden md:block"
+        >
+            <svg
+                viewBox="0 0 1440 250"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-44 w-full lg:h-56"
+                preserveAspectRatio="none"
             >
-                <span class="text-lg font-bold">La Réserve</span>
+                <path
+                    d="M360 0H1440V235C1320 165 1170 120 940 112C700 104 530 110 430 62C395 45 375 20 360 0Z"
+                    fill="#1e2d55"
+                />
+            </svg>
+        </div>
 
-                <div class="flex items-center gap-3 text-sm">
+        <!-- En-tête -->
+        <header class="relative z-10">
+            <div
+                class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-5"
+            >
+                <Link href="/" class="flex items-center gap-3">
+                    <img
+                        src="/images/ifosup-logo.svg"
+                        alt="IFOSUP Wavre"
+                        class="h-9 w-auto"
+                    />
+                    <span
+                        class="border-l border-ifosup-gray-200 pl-3 font-heading text-xl font-bold tracking-tight text-ifosup-navy"
+                    >
+                        La Réserve
+                    </span>
+                </Link>
+
+                <div
+                    class="flex flex-wrap items-center gap-3 rounded-full bg-ifosup-navy px-3 py-1.5 text-sm md:bg-transparent md:p-0"
+                >
                     <template v-if="user">
                         <Link
                             href="/dashboard"
-                            class="rounded bg-black px-4 py-2 font-medium text-white hover:bg-gray-800"
+                            class="rounded-full bg-ifosup-turquoise px-5 py-2 font-semibold text-ifosup-navy transition hover:brightness-95"
                         >
                             Accéder à mon espace ({{ user.name }})
                         </Link>
@@ -47,7 +86,7 @@ const conditionLabel = (condition: string): string => {
                             href="/logout"
                             method="post"
                             as="button"
-                            class="rounded border px-3 py-2 text-gray-700 hover:bg-gray-100"
+                            class="rounded-full border border-white/60 px-4 py-2 font-medium text-white transition hover:bg-white/10"
                         >
                             Déconnexion
                         </Link>
@@ -55,7 +94,7 @@ const conditionLabel = (condition: string): string => {
                     <Link
                         v-else
                         href="/login"
-                        class="rounded bg-black px-4 py-2 font-medium text-white hover:bg-gray-800"
+                        class="rounded-full bg-ifosup-turquoise px-5 py-2 font-semibold text-ifosup-navy transition hover:brightness-95"
                     >
                         Se connecter
                     </Link>
@@ -63,111 +102,150 @@ const conditionLabel = (condition: string): string => {
             </div>
         </header>
 
-        <main class="mx-auto w-full max-w-5xl flex-1 space-y-10 px-6 py-12">
+        <!-- Contenu principal -->
+        <main
+            class="relative z-10 mx-auto w-full max-w-6xl flex-1 space-y-16 px-6 pt-10 pb-20 md:pt-16"
+        >
             <!-- Hero -->
-            <section class="space-y-4">
-                <h1 class="text-3xl font-bold tracking-tight">
-                    Emprunt de matériel pédagogique
-                </h1>
-                <p class="max-w-2xl text-gray-600">
-                    Portables, caméras, kits Arduino, trépieds, micros et
-                    projecteurs. Consultez le matériel disponible aujourd'hui,
-                    envoyez votre demande et suivez vos prêts en ligne.
-                </p>
-
-                <div class="flex flex-wrap gap-3 pt-2">
-                    <Link
-                        v-if="user"
-                        href="/dashboard"
-                        class="rounded bg-black px-5 py-2.5 text-sm font-medium text-white hover:bg-gray-800"
+            <section
+                class="grid grid-cols-1 items-center gap-10 md:grid-cols-12"
+            >
+                <div class="space-y-6 md:col-span-7">
+                    <h1
+                        class="font-heading text-3xl leading-tight font-bold text-ifosup-navy md:text-5xl"
                     >
-                        Ouvrir mon espace
-                    </Link>
-                    <Link
-                        v-else
-                        href="/login"
-                        class="rounded bg-black px-5 py-2.5 text-sm font-medium text-white hover:bg-gray-800"
+                        Emprunt de matériel
+                        <span class="text-ifosup-turquoise-dark"
+                            >pédagogique</span
+                        >
+                    </h1>
+
+                    <p
+                        class="max-w-xl text-base leading-relaxed text-ifosup-gray-700"
                     >
-                        Connexion emprunteur / responsable
-                    </Link>
-                </div>
-
-                <p class="text-xs text-gray-500">
-                    Pas encore de compte ? Les accès emprunteurs sont créés
-                    directement par Luc Vandamme au local A.04.
-                </p>
-            </section>
-
-            <!-- Chiffres en direct -->
-            <section class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div class="rounded border bg-white p-5">
-                    <p class="text-sm text-gray-500">
-                        Appareils disponibles aujourd'hui
+                        Portables, caméras, kits Arduino, trépieds, micros et
+                        projecteurs. Consultez le matériel disponible
+                        aujourd'hui, envoyez votre demande et suivez vos prêts
+                        en ligne.
                     </p>
-                    <p class="mt-1 text-3xl font-bold">{{ availableCount }}</p>
+
+                    <div class="flex flex-wrap items-center gap-4 pt-1">
+                        <Link
+                            :href="user ? '/dashboard' : '/login'"
+                            class="inline-flex items-center gap-2 rounded-full bg-ifosup-navy px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-ifosup-navy/90"
+                        >
+                            {{
+                                user
+                                    ? 'Ouvrir mon espace'
+                                    : 'Connexion emprunteur / responsable'
+                            }}
+                            <span aria-hidden="true">→</span>
+                        </Link>
+                    </div>
+
+                    <p class="text-sm text-ifosup-gray-500">
+                        Pas encore de compte ? Les accès emprunteurs sont créés
+                        directement par Luc Vandamme au local A.04.
+                    </p>
                 </div>
-                <div class="rounded border bg-white p-5">
-                    <p class="text-sm text-gray-500">Catégories de matériel</p>
-                    <p class="mt-1 text-3xl font-bold">{{ categoriesCount }}</p>
+
+                <!-- Encart chiffres en direct -->
+                <div class="md:col-span-5">
+                    <div
+                        class="overflow-hidden rounded-3xl border border-ifosup-gray-200 bg-ifosup-gray-50 shadow-md"
+                    >
+                        <div
+                            class="grid grid-cols-2 divide-x divide-ifosup-gray-200 p-6"
+                        >
+                            <div class="pr-4">
+                                <p
+                                    class="text-xs font-medium text-ifosup-gray-500"
+                                >
+                                    Appareils disponibles aujourd'hui
+                                </p>
+                                <p
+                                    class="mt-2 font-heading text-4xl font-bold text-ifosup-navy"
+                                >
+                                    {{ availableCount }}
+                                </p>
+                            </div>
+                            <div class="pl-6">
+                                <p
+                                    class="text-xs font-medium text-ifosup-gray-500"
+                                >
+                                    Catégories de matériel
+                                </p>
+                                <p
+                                    class="mt-2 font-heading text-4xl font-bold text-ifosup-navy"
+                                >
+                                    {{ categoriesCount }}
+                                </p>
+                            </div>
+                        </div>
+                        <div
+                            class="bg-ifosup-turquoise px-6 py-3 text-xs font-semibold text-ifosup-navy"
+                        >
+                            Local A.04 — Retrait et retour sur place avec
+                            constat
+                        </div>
+                    </div>
                 </div>
             </section>
 
             <!-- Aperçu du matériel disponible -->
-            <section class="space-y-4">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <h2 class="text-xl font-semibold">
-                            Disponible aujourd'hui
-                        </h2>
-                        <p class="text-sm text-gray-600">
-                            Aperçu du matériel prêt à être emprunté au local
-                            A.04.
-                        </p>
-                    </div>
-                    <Link
-                        :href="user ? '/dashboard' : '/login'"
-                        class="text-sm font-medium underline hover:text-gray-600"
+            <section
+                class="space-y-6 rounded-3xl bg-ifosup-gray-50 p-8 md:p-10"
+            >
+                <div>
+                    <h2
+                        class="font-heading text-2xl font-bold text-ifosup-turquoise-dark md:text-3xl"
                     >
-                        {{
-                            user
-                                ? 'Voir tout le catalogue'
-                                : 'Se connecter pour emprunter'
-                        }}
-                    </Link>
+                        Disponible aujourd'hui
+                    </h2>
+                    <p class="mt-1 text-sm font-semibold text-ifosup-navy">
+                        Aperçu du matériel prêt à être emprunté au local A.04.
+                    </p>
                 </div>
 
                 <div
                     v-if="featuredEquipment.length > 0"
-                    class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+                    class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
                 >
-                    <div
+                    <article
                         v-for="item in featuredEquipment"
                         :key="item.id"
-                        class="flex flex-col justify-between rounded border bg-white p-4"
+                        class="flex flex-col justify-between rounded-2xl border border-ifosup-gray-200 bg-white p-5 shadow-xs transition hover:border-ifosup-turquoise"
                     >
-                        <div class="space-y-2">
+                        <div class="space-y-2.5">
                             <div
                                 class="flex items-center justify-between gap-2"
                             >
                                 <span
-                                    class="font-mono text-xs font-semibold text-gray-500"
-                                    >{{ item.inventory_code }}</span
+                                    class="font-mono text-xs font-bold text-ifosup-gray-500"
                                 >
+                                    {{ item.inventory_code }}
+                                </span>
                                 <span
-                                    class="rounded px-2 py-0.5 text-xs font-medium"
+                                    class="rounded-full px-3 py-0.5 text-xs font-semibold"
                                     :class="
                                         item.condition === 'good'
-                                            ? 'bg-green-100 text-green-800'
-                                            : 'bg-amber-100 text-amber-800'
+                                            ? 'bg-ifosup-turquoise/25 text-ifosup-turquoise-dark'
+                                            : 'bg-ifosup-yellow/25 text-ifosup-navy'
                                     "
                                 >
                                     {{ conditionLabel(item.condition) }}
                                 </span>
                             </div>
-                            <h3 class="font-semibold">{{ item.name }}</h3>
+
+                            <h3
+                                class="font-heading text-base font-bold text-ifosup-navy"
+                            >
+                                {{ item.name }}
+                            </h3>
+
                             <p
                                 v-if="item.category"
-                                class="text-sm text-gray-600"
+                                class="text-sm text-ifosup-gray-700"
                             >
                                 {{ item.category }}
                             </p>
@@ -175,67 +253,152 @@ const conditionLabel = (condition: string): string => {
 
                         <p
                             v-if="item.location"
-                            class="mt-3 text-xs text-gray-500"
+                            class="mt-4 border-t border-ifosup-gray-200 pt-3 text-xs font-medium text-ifosup-gray-500"
                         >
                             Local : {{ item.location }}
                         </p>
-                    </div>
+                    </article>
                 </div>
 
                 <p
                     v-else
-                    class="rounded border bg-white p-5 text-sm text-gray-600"
+                    class="rounded-2xl border border-ifosup-gray-200 bg-white p-5 text-sm text-ifosup-gray-500"
                 >
                     Aucun appareil n'est disponible pour le moment.
                 </p>
+
+                <div class="pt-2">
+                    <Link
+                        :href="user ? '/dashboard' : '/login'"
+                        class="inline-flex items-center gap-2 rounded-full bg-ifosup-navy px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-ifosup-navy/90"
+                    >
+                        {{
+                            user
+                                ? 'Voir tout le catalogue'
+                                : 'Se connecter pour voir tout le catalogue'
+                        }}
+                        <span aria-hidden="true">→</span>
+                    </Link>
+                </div>
             </section>
 
             <!-- Rappel des règles du règlement -->
-            <section class="grid grid-cols-1 gap-4 md:grid-cols-3">
+            <section class="space-y-6">
                 <div>
-                    <h2 class="text-xl font-semibold">Règlement d'emprunt</h2>
-                    <p class="text-sm text-gray-600">
+                    <h2
+                        class="font-heading text-2xl font-bold text-ifosup-turquoise-dark md:text-3xl"
+                    >
+                        Règlement d'emprunt
+                    </h2>
+                    <p class="mt-1 text-sm font-semibold text-ifosup-navy">
                         Les règles essentielles à connaître avant d'emprunter du
                         matériel.
                     </p>
                 </div>
-                <div class="rounded border bg-white p-5">
-                    <h2 class="font-semibold">1. Emprunt du jour</h2>
-                    <p class="mt-1 text-sm text-gray-600">
-                        Pas de réservation à l'avance : on demande uniquement un
-                        appareil disponible aujourd'hui. Un seul prêt ouvert par
-                        appareil.
-                    </p>
-                </div>
-                <div class="rounded border bg-white p-5">
-                    <h2 class="font-semibold">2. Durée maximale</h2>
-                    <p class="mt-1 text-sm text-gray-600">
-                        5 jours ouvrables pour les étudiants, 10 jours ouvrables
-                        pour le personnel. Prolongation possible 1 fois avant
-                        l'échéance.
-                    </p>
-                </div>
-                <div class="rounded border bg-white p-5">
-                    <h2 class="font-semibold">3. Constats photo</h2>
-                    <p class="mt-1 text-sm text-gray-600">
-                        Un constat avec photo et double signature est établi à
-                        la remise puis comparé au retour au local A.04.
-                    </p>
+
+                <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+                    <article
+                        class="rounded-2xl border border-t-4 border-ifosup-gray-200 border-t-ifosup-turquoise bg-white p-6 shadow-xs"
+                    >
+                        <h3
+                            class="font-heading text-lg font-bold text-ifosup-navy"
+                        >
+                            1. Emprunt du jour
+                        </h3>
+                        <p
+                            class="mt-3 text-sm leading-relaxed text-ifosup-gray-700"
+                        >
+                            Pas de réservation à l'avance : on demande
+                            uniquement un appareil disponible aujourd'hui. Un
+                            seul prêt ouvert par appareil.
+                        </p>
+                    </article>
+
+                    <article
+                        class="rounded-2xl border border-t-4 border-ifosup-gray-200 border-t-ifosup-yellow bg-white p-6 shadow-xs"
+                    >
+                        <h3
+                            class="font-heading text-lg font-bold text-ifosup-navy"
+                        >
+                            2. Durée maximale
+                        </h3>
+                        <p
+                            class="mt-3 text-sm leading-relaxed text-ifosup-gray-700"
+                        >
+                            5 jours ouvrables pour les étudiants, 10 jours
+                            ouvrables pour le personnel. Prolongation possible 1
+                            fois avant l'échéance.
+                        </p>
+                    </article>
+
+                    <article
+                        class="rounded-2xl border border-t-4 border-ifosup-gray-200 border-t-ifosup-violet bg-white p-6 shadow-xs"
+                    >
+                        <h3
+                            class="font-heading text-lg font-bold text-ifosup-navy"
+                        >
+                            3. Constats photo
+                        </h3>
+                        <p
+                            class="mt-3 text-sm leading-relaxed text-ifosup-gray-700"
+                        >
+                            Un constat avec photo et double signature est établi
+                            à la remise puis comparé au retour au local A.04.
+                        </p>
+                    </article>
                 </div>
             </section>
         </main>
-        <footer class="mt-12 border-t bg-white">
+
+        <!-- Pied de page avec bulle organique navy en bas à gauche (style footer IFOSUP) -->
+        <footer
+            class="relative mt-auto overflow-hidden border-t border-ifosup-gray-200 bg-white"
+        >
             <div
-                class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4 text-sm text-gray-600"
+                aria-hidden="true"
+                class="pointer-events-none absolute bottom-0 left-0 z-0 h-full w-full md:w-md"
             >
-                <span>La Réserve — Local A.04</span>
-                <div class="flex gap-4">
-                    <Link href="/a-propos" class="hover:underline"
-                        >À propos</Link
+                <svg
+                    viewBox="0 0 500 180"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-full w-full"
+                    preserveAspectRatio="none"
+                >
+                    <path
+                        d="M0 24C95 -5 170 20 250 78C330 136 410 155 495 180H0V24Z"
+                        fill="#1e2d55"
+                    />
+                </svg>
+            </div>
+
+            <div
+                class="relative z-10 mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-6 py-10 md:flex-row md:items-end"
+            >
+                <div class="space-y-2 text-white">
+                    <img
+                        src="/images/ifosup-logo-blanc.svg"
+                        alt="IFOSUP Wavre"
+                        class="h-8 w-auto"
+                    />
+                    <p class="text-xs text-white/85">La Réserve — Local A.04</p>
+                </div>
+
+                <div
+                    class="flex flex-wrap items-center gap-6 text-sm font-medium text-ifosup-navy"
+                >
+                    <Link
+                        href="/a-propos"
+                        class="hover:text-ifosup-turquoise-dark hover:underline"
                     >
-                    <Link href="/mentions-legales" class="hover:underline"
-                        >Mentions légales</Link
+                        À propos
+                    </Link>
+                    <Link
+                        href="/mentions-legales"
+                        class="hover:text-ifosup-turquoise-dark hover:underline"
                     >
+                        Mentions légales
+                    </Link>
                 </div>
             </div>
         </footer>

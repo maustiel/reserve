@@ -3,7 +3,16 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Favicon IFOSUP -->
+<link rel="icon" href="/images/ifosup-icon.svg" type="image/svg+xml">
 
+<!-- Polices officielles IFOSUP : Poppins (titres) et Roboto (corps de texte) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Roboto:wght@300;400;700;900&display=swap"
+    rel="stylesheet"
+>
         {{-- Inline script to detect system dark mode preference and apply it immediately --}}
         <script>
             (function() {

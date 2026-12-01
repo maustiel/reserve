@@ -23,59 +23,124 @@ const statusLabels: Record<string, string> = {
     returned: 'Rendu',
     cancelled: 'Annulé',
 };
+
+const statusClasses: Record<string, string> = {
+    requested: 'bg-ifosup-yellow/25 text-ifosup-navy',
+    active: 'bg-ifosup-turquoise/25 text-ifosup-turquoise-dark',
+    returned:
+        'border border-ifosup-gray-200 bg-ifosup-gray-50 text-ifosup-gray-700',
+    cancelled: 'bg-ifosup-pink/40 text-ifosup-red-dark',
+};
 </script>
 
 <template>
-    <Head title="Mes prêts" />
+    <Head title="Mes prêts — La Réserve" />
 
-    <div class="mx-auto max-w-5xl space-y-6 p-6">
-        <div class="flex flex-wrap items-center justify-between gap-4">
-            <h1 class="text-2xl font-bold">Mes prêts</h1>
+    <div class="w-full space-y-8 p-6 text-ifosup-gray-700">
+        <!-- En-tête -->
+        <div
+            class="flex flex-wrap items-center justify-between gap-4 border-b border-ifosup-gray-200 pb-5"
+        >
+            <div>
+                <h1
+                    class="font-heading text-2xl font-bold text-ifosup-navy md:text-3xl"
+                >
+                    Mes <span class="text-ifosup-turquoise-dark">prêts</span>
+                </h1>
+                <p class="mt-1 text-sm text-ifosup-gray-500">
+                    Suivez vos demandes en attente, vos emprunts en cours et
+                    votre historique.
+                </p>
+            </div>
 
             <Link
                 href="/borrower/catalog"
-                class="rounded border px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100"
+                class="rounded-full border border-ifosup-gray-200 bg-white px-4 py-2 text-sm font-semibold text-ifosup-navy transition hover:border-ifosup-turquoise hover:bg-ifosup-gray-50"
             >
                 ← Retour au catalogue
             </Link>
         </div>
-        <p v-if="loans.length === 0" class="text-gray-600">
+
+        <!-- État vide -->
+        <p
+            v-if="loans.length === 0"
+            class="rounded-2xl border border-ifosup-gray-200 bg-ifosup-gray-50 p-5 text-sm text-ifosup-gray-500"
+        >
             Vous n'avez encore aucun prêt enregistré.
         </p>
 
-        <table v-else class="w-full border-collapse border text-left text-sm">
-            <thead>
-                <tr class="bg-gray-100">
-                    <th class="border p-2">Fiche</th>
-                    <th class="border p-2">Appareil</th>
-                    <th class="border p-2">Motif</th>
-                    <th class="border p-2">Retour prévu</th>
-                    <th class="border p-2">Statut</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr v-for="loan in loans" :key="loan.id">
-                    <td class="border p-2 font-mono">{{ loan.reference }}</td>
-                    <td class="border p-2">
-                        <span class="font-mono font-semibold">{{
-                            loan.equipment_code
-                        }}</span>
-                        — {{ loan.equipment_name }}
-                    </td>
-                    <td class="border p-2">{{ loan.purpose ?? '-' }}</td>
-                    <td class="border p-2">{{ loan.due_at }}</td>
-                    <td class="border p-2">
-                        <span
-                            v-if="loan.is_overdue"
-                            class="font-semibold text-red-600"
-                            >En retard</span
+        <!-- Tableau des prêts -->
+        <div
+            v-else
+            class="overflow-x-auto rounded-2xl border border-ifosup-gray-200 bg-white shadow-xs"
+        >
+            <table class="w-full border-collapse text-left text-sm">
+                <thead>
+                    <tr class="bg-ifosup-navy text-white">
+                        <th class="px-4 py-3 font-heading font-bold">Fiche</th>
+                        <th class="px-4 py-3 font-heading font-bold">
+                            Appareil
+                        </th>
+                        <th class="px-4 py-3 font-heading font-bold">Motif</th>
+                        <th class="px-4 py-3 font-heading font-bold">
+                            Retour prévu
+                        </th>
+                        <th class="px-4 py-3 font-heading font-bold">Statut</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-ifosup-gray-200">
+                    <tr v-for="loan in loans" :key="loan.id">
+                        <td
+                            class="px-4 py-3 font-mono text-xs font-bold text-ifosup-navy"
                         >
-                        <span v-else>{{
-                            statusLabels[loan.status] ?? loan.status
-                        }}</span>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
+                            {{ loan.reference }}
+                        </td>
+                        <td class="px-4 py-3">
+                            <span
+                                class="font-mono font-semibold text-ifosup-navy"
+                            >
+                                {{ loan.equipment_code }} —
+                                {{ loan.equipment_name }}
+                            </span>
+                            <span
+                                v-if="loan.category_name"
+                                class="block text-xs text-ifosup-gray-500"
+                            >
+                                {{ loan.category_name }}
+                            </span>
+                        </td>
+                        <td class="px-4 py-3">{{ loan.purpose ?? '-' }}</td>
+                        <td
+                            class="px-4 py-3"
+                            :class="
+                                loan.is_overdue
+                                    ? 'font-semibold text-ifosup-red-dark'
+                                    : ''
+                            "
+                        >
+                            {{ loan.due_at }}
+                        </td>
+                        <td class="px-4 py-3">
+                            <span
+                                v-if="loan.is_overdue"
+                                class="inline-block rounded-full bg-ifosup-pink/40 px-3 py-1 text-xs font-bold text-ifosup-red-dark"
+                            >
+                                En retard
+                            </span>
+                            <span
+                                v-else
+                                class="inline-block rounded-full px-3 py-1 text-xs font-semibold"
+                                :class="
+                                    statusClasses[loan.status] ??
+                                    'bg-ifosup-gray-50 text-ifosup-gray-700'
+                                "
+                            >
+                                {{ statusLabels[loan.status] ?? loan.status }}
+                            </span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 </template>
