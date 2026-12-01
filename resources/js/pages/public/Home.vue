@@ -224,8 +224,7 @@ const conditionLabel = (condition: string): string => {
                 </div>
             </section>
         </main>
-
-        <footer class="border-t bg-white">
+        <footer class="mt-12 border-t bg-white">
             <div
                 class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4 text-sm text-gray-600"
             >
