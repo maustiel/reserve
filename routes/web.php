@@ -19,14 +19,32 @@ use Inertia\Inertia;
 use Inertia\Response;
 
 Route::get('/', function (): Response {
-    $availableCount = Equipment::query()
+    $availableQuery = Equipment::query()
         ->whereIn('condition', ['good', 'worn'])
-        ->whereDoesntHave('openLoan')
-        ->count();
+        ->whereDoesntHave('openLoan');
+
+    $availableCount = (clone $availableQuery)->count();
+
+    $featuredEquipment = $availableQuery
+        ->with('category:id,name')
+        ->orderBy('inventory_code')
+        ->limit(6)
+        ->get(['id', 'inventory_code', 'name', 'condition', 'location', 'category_id'])
+        ->map(fn (Equipment $equipment): array => [
+            'id' => $equipment->id,
+            'inventory_code' => $equipment->inventory_code,
+            'name' => $equipment->name,
+            'condition' => $equipment->condition,
+            'location' => $equipment->location,
+            'category' => $equipment->category?->name,
+        ])
+        ->values()
+        ->all();
 
     return Inertia::render('public/Home', [
         'availableCount' => $availableCount,
         'categoriesCount' => Category::query()->count(),
+        'featuredEquipment' => $featuredEquipment,
     ]);
 })->name('home');
 
