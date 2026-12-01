@@ -22,13 +22,22 @@ const user = computed(() => page.props.auth?.user ?? null);
                 <span class="text-lg font-bold">La Réserve</span>
 
                 <div class="flex items-center gap-3 text-sm">
-                    <Link
-                        v-if="user"
-                        href="/dashboard"
-                        class="rounded bg-black px-4 py-2 font-medium text-white hover:bg-gray-800"
-                    >
-                        Accéder à mon espace ({{ user.name }})
-                    </Link>
+                    <template v-if="user">
+                        <Link
+                            href="/dashboard"
+                            class="rounded bg-black px-4 py-2 font-medium text-white hover:bg-gray-800"
+                        >
+                            Accéder à mon espace ({{ user.name }})
+                        </Link>
+                        <Link
+                            href="/logout"
+                            method="post"
+                            as="button"
+                            class="rounded border px-3 py-2 text-gray-700 hover:bg-gray-100"
+                        >
+                            Déconnexion
+                        </Link>
+                    </template>
                     <Link
                         v-else
                         href="/login"
@@ -116,5 +125,20 @@ const user = computed(() => page.props.auth?.user ?? null);
                 </div>
             </section>
         </main>
+        <footer class="mt-12 border-t bg-white">
+            <div
+                class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4 text-sm text-gray-600"
+            >
+                <span>La Réserve — Local A.04</span>
+                <div class="flex gap-4">
+                    <Link href="/a-propos" class="hover:underline"
+                        >À propos</Link
+                    >
+                    <Link href="/mentions-legales" class="hover:underline"
+                        >Mentions légales</Link
+                    >
+                </div>
+            </div>
+        </footer>
     </div>
 </template>
