@@ -69,16 +69,20 @@ function submit(): void {
 </script>
 
 <template>
-    <Head title="Remises en attente" />
+    <Head title="Remises en attente — La Réserve" />
 
-    <div class="mx-auto max-w-6xl space-y-6 p-6">
-        <div class="flex items-center justify-between">
+    <div class="w-full space-y-6 p-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
             <h1 class="text-2xl font-bold">
-                Remises en attentes(constat de départ)
+                Remises en attente (constat de départ)
             </h1>
-            <Link href="/manager/dashboard" class="text-sm underline"
-                >← Retour au tableau de bord</Link
+
+            <Link
+                href="/manager/dashboard"
+                class="rounded border px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100"
             >
+                ← Retour au tableau de bord
+            </Link>
         </div>
         <!-- Formulaire de constat de départ -->
         <form
