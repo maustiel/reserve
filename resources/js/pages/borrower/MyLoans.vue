@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Head } from '@inertiajs/vue3';
+import { Head, Link } from '@inertiajs/vue3';
 
 interface MyLoan {
     id: number;
@@ -29,8 +29,16 @@ const statusLabels: Record<string, string> = {
     <Head title="Mes prêts" />
 
     <div class="mx-auto max-w-5xl space-y-6 p-6">
-        <h1 class="text-2xl font-bold">Mes prêts</h1>
+        <div class="flex flex-wrap items-center justify-between gap-4">
+            <h1 class="text-2xl font-bold">Mes prêts</h1>
 
+            <Link
+                href="/borrower/catalog"
+                class="rounded border px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100"
+            >
+                ← Retour au catalogue
+            </Link>
+        </div>
         <p v-if="loans.length === 0" class="text-gray-600">
             Vous n'avez encore aucun prêt enregistré.
         </p>
