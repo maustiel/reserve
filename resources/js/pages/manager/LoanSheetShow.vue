@@ -38,9 +38,15 @@ interface LoanSheet {
     return: SheetInspection | null;
 }
 
-defineProps<{
-    loan: LoanSheet;
-}>();
+const props = withDefaults(
+    defineProps<{
+        loan: LoanSheet; // garde le nom exact de ton interface existante
+        backUrl?: string;
+    }>(),
+    {
+        backUrl: '/manager/loans',
+    },
+);
 
 const conditionLabels: Record<string, string> = {
     good: 'Bon',
@@ -70,7 +76,7 @@ function printSheet(): void {
             class="flex flex-wrap items-center justify-between gap-4 border-b border-ifosup-gray-200 pb-4 print:hidden"
         >
             <Link
-                href="/manager/loans"
+                :href="props.backUrl"
                 class="rounded-full border border-ifosup-gray-200 bg-white px-4 py-2 text-sm font-semibold text-ifosup-navy transition hover:border-ifosup-turquoise hover:bg-ifosup-gray-50"
             >
                 ← Toutes les fiches

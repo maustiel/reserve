@@ -36,7 +36,9 @@ const statusClasses: Record<string, string> = {
 <template>
     <Head title="Mes prêts — La Réserve" />
 
-    <div class="w-full space-y-8 p-6 text-ifosup-gray-700">
+    <div
+        class="mx-auto w-full max-w-7xl space-y-6 p-4 text-ifosup-gray-700 sm:space-y-8 sm:p-6 lg:p-8"
+    >
         <!-- En-tête -->
         <div
             class="flex flex-wrap items-center justify-between gap-4 border-b border-ifosup-gray-200 pb-5"
@@ -74,10 +76,12 @@ const statusClasses: Record<string, string> = {
             v-else
             class="overflow-x-auto rounded-2xl border border-ifosup-gray-200 bg-white shadow-xs"
         >
-            <table class="w-full border-collapse text-left text-sm">
+            <table class="w-full min-w-2xl border-collapse text-left text-sm">
                 <thead>
                     <tr class="bg-ifosup-navy text-white">
-                        <th class="px-4 py-3 font-heading font-bold">Fiche</th>
+                        <th class="px-4 py-3 font-heading font-bold">
+                            Référence
+                        </th>
                         <th class="px-4 py-3 font-heading font-bold">
                             Appareil
                         </th>
@@ -86,12 +90,13 @@ const statusClasses: Record<string, string> = {
                             Retour prévu
                         </th>
                         <th class="px-4 py-3 font-heading font-bold">Statut</th>
+                        <th class="px-4 py-3 font-heading font-bold">Action</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-ifosup-gray-200">
                     <tr v-for="loan in loans" :key="loan.id">
                         <td
-                            class="px-4 py-3 font-mono text-xs font-bold text-ifosup-navy"
+                            class="px-4 py-3 font-mono text-xs font-bold whitespace-nowrap text-ifosup-navy"
                         >
                             {{ loan.reference }}
                         </td>
@@ -111,7 +116,7 @@ const statusClasses: Record<string, string> = {
                         </td>
                         <td class="px-4 py-3">{{ loan.purpose ?? '-' }}</td>
                         <td
-                            class="px-4 py-3"
+                            class="px-4 py-3 whitespace-nowrap"
                             :class="
                                 loan.is_overdue
                                     ? 'font-semibold text-ifosup-red-dark'
@@ -120,7 +125,7 @@ const statusClasses: Record<string, string> = {
                         >
                             {{ loan.due_at }}
                         </td>
-                        <td class="px-4 py-3">
+                        <td class="px-4 py-3 whitespace-nowrap">
                             <span
                                 v-if="loan.is_overdue"
                                 class="inline-block rounded-full bg-ifosup-pink/40 px-3 py-1 text-xs font-bold text-ifosup-red-dark"
@@ -137,6 +142,14 @@ const statusClasses: Record<string, string> = {
                             >
                                 {{ statusLabels[loan.status] ?? loan.status }}
                             </span>
+                        </td>
+                        <td class="px-4 py-3 whitespace-nowrap">
+                            <Link
+                                :href="`/borrower/loans/${loan.id}`"
+                                class="inline-flex items-center rounded-full border border-ifosup-gray-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-ifosup-navy transition hover:border-ifosup-turquoise hover:bg-ifosup-gray-50"
+                            >
+                                Voir la fiche →
+                            </Link>
                         </td>
                     </tr>
                 </tbody>
