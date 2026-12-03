@@ -7,6 +7,7 @@ import {
     LayoutGrid,
     Package,
     RotateCcw,
+    Users,
 } from '@lucide/vue';
 import { computed } from 'vue';
 import NavMain from '@/components/NavMain.vue';
@@ -62,6 +63,11 @@ const mainNavItems = computed<NavItem[]>(() => {
                 title: 'Fiches de prêt',
                 href: '/manager/loans',
                 icon: FileText,
+            },
+            {
+                title: 'Emprunteurs',
+                href: '/manager/borrowers',
+                icon: Users,
             },
         ];
     }

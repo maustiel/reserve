@@ -12,6 +12,26 @@ use Inertia\Response;
 
 class BorrowerController extends Controller
 {
+    public function destroy(User $user): RedirectResponse
+    {
+        if ($user->role !== 'borrower') {
+            abort(403);
+        }
+
+        if ($user->loans()->exists()) {
+            return back()->withErrors([
+                'borrower' => 'Impossible de supprimer cet emprunteur : il possède déjà un historique de prêts.',
+            ]);
+        }
+
+        $name = $user->name;
+        $user->delete();
+
+        return redirect()
+            ->route('manager.borrowers.index')
+            ->with('success', "Le compte de {$name} a bien été supprimé.");
+    }
+
     public function index(): Response
     {
         $borrowers = User::query()
@@ -47,6 +67,8 @@ class BorrowerController extends Controller
             'password' => Hash::make($request->string('password')->toString()),
         ]);
 
-        return redirect()->route('manager.borrowers.index');
+        return redirect()
+            ->route('manager.borrowers.index')
+            ->with('success', 'Le compte emprunteur a bien été créé.');
     }
 }

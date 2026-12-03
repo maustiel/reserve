@@ -73,6 +73,7 @@ Route::middleware(['auth', 'role:manager'])->prefix('manager')->name('manager.')
 Route::middleware(['auth', 'role:manager'])->prefix('manager')->name('manager.')->group(function () {
     Route::get('/borrowers', [BorrowerController::class, 'index'])->name('borrowers.index');
     Route::post('/borrowers', [BorrowerController::class, 'store'])->name('borrowers.store');
+    Route::delete('/borrowers/{user}', [BorrowerController::class, 'destroy'])->name('borrowers.destroy');
 });
 
 // --- Routes Suivi & Remise (Maurin) ---
