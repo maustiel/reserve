@@ -78,6 +78,7 @@ Route::middleware(['auth', 'role:manager'])->prefix('manager')->name('manager.')
 // --- Routes Suivi & Remise (Maurin) ---
 Route::middleware(['auth', 'role:borrower'])->prefix('borrower')->name('borrower.')->group(function () {
     Route::get('/loans', [LoanController::class, 'index'])->name('loans.index');
+    Route::get('/loans/{loan}', [LoanController::class, 'show'])->name('loans.show');
 });
 
 Route::middleware(['auth', 'role:manager'])->prefix('manager')->name('manager.')->group(function () {
