@@ -16,7 +16,7 @@ const user = computed(() => page.props.auth?.user ?? null);
     <div
         class="relative flex min-h-screen flex-col overflow-x-hidden bg-white text-ifosup-gray-700"
     >
-        <!-- Vague organique navy en haut à droite (style site IFOSUP) -->
+        <!-- Vague organique navy en haut à droite -->
         <div
             aria-hidden="true"
             class="pointer-events-none absolute top-0 right-0 left-0 z-0 hidden overflow-hidden md:block"
@@ -25,11 +25,11 @@ const user = computed(() => page.props.auth?.user ?? null);
                 viewBox="0 0 1440 250"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
-                class="h-44 w-full lg:h-56"
+                class="h-36 w-full lg:h-44 2xl:h-52"
                 preserveAspectRatio="none"
             >
                 <path
-                    d="M360 0H1440V235C1320 165 1170 120 940 112C700 104 530 110 430 62C395 45 375 20 360 0Z"
+                    d="M640 0H1440V235C1310 175 1140 138 940 132C780 128 700 105 640 0Z"
                     fill="#1e2d55"
                 />
             </svg>
@@ -38,36 +38,38 @@ const user = computed(() => page.props.auth?.user ?? null);
         <!-- En-tête commun avec la page d'accueil -->
         <header class="relative z-10">
             <div
-                class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-5"
+                class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6 sm:py-5"
             >
-                <Link href="/" class="flex items-center gap-3">
+                <Link href="/" class="flex items-center gap-2.5 sm:gap-3">
                     <img
                         src="/images/ifosup-logo.svg"
                         alt="IFOSUP Wavre"
-                        class="h-9 w-auto"
+                        class="h-8 w-auto sm:h-9"
                     />
                     <span
-                        class="border-l border-ifosup-gray-200 pl-3 font-heading text-xl font-bold tracking-tight text-ifosup-navy"
+                        class="border-l border-ifosup-gray-200 pl-2.5 font-heading text-lg font-bold tracking-tight text-ifosup-navy sm:pl-3 sm:text-xl"
                     >
                         La Réserve
                     </span>
                 </Link>
 
                 <div
-                    class="flex flex-wrap items-center gap-3 rounded-full bg-ifosup-navy px-3 py-1.5 text-sm md:bg-transparent md:p-0"
+                    class="flex flex-wrap items-center gap-2 rounded-full bg-ifosup-navy px-2.5 py-1.5 text-xs sm:gap-3 sm:text-sm md:bg-transparent md:p-0"
                 >
                     <template v-if="user">
                         <Link
                             href="/dashboard"
-                            class="rounded-full bg-ifosup-turquoise px-5 py-2 font-semibold text-ifosup-navy transition hover:brightness-95"
+                            class="rounded-full bg-ifosup-turquoise px-4 py-1.5 font-semibold text-ifosup-navy transition hover:brightness-95 sm:px-5 sm:py-2"
                         >
-                            Accéder à mon espace ({{ user.name }})
+                            Mon espace<span class="hidden sm:inline">
+                                ({{ user.name }})</span
+                            >
                         </Link>
                         <Link
                             href="/logout"
                             method="post"
                             as="button"
-                            class="rounded-full border border-white/60 px-4 py-2 font-medium text-white transition hover:bg-white/10"
+                            class="rounded-full border border-white/60 px-3 py-1.5 font-medium text-white transition hover:bg-white/10 sm:px-4 sm:py-2"
                         >
                             Déconnexion
                         </Link>
@@ -75,7 +77,7 @@ const user = computed(() => page.props.auth?.user ?? null);
                     <Link
                         v-else
                         href="/login"
-                        class="rounded-full bg-ifosup-turquoise px-5 py-2 font-semibold text-ifosup-navy transition hover:brightness-95"
+                        class="rounded-full bg-ifosup-turquoise px-4 py-1.5 font-semibold text-ifosup-navy transition hover:brightness-95 sm:px-5 sm:py-2"
                     >
                         Se connecter
                     </Link>
@@ -85,7 +87,7 @@ const user = computed(() => page.props.auth?.user ?? null);
 
         <!-- Contenu principal -->
         <main
-            class="relative z-10 mx-auto w-full max-w-6xl flex-1 space-y-16 px-6 pt-10 pb-20 md:pt-16"
+            class="relative z-10 mx-auto w-full max-w-7xl flex-1 space-y-16 px-4 pt-10 pb-20 sm:px-6 md:pt-16"
         >
             <!-- Introduction -->
             <section class="space-y-5">
@@ -118,7 +120,7 @@ const user = computed(() => page.props.auth?.user ?? null);
 
             <!-- Fonctionnement en 4 étapes -->
             <section
-                class="space-y-6 rounded-3xl bg-ifosup-gray-50 p-8 md:p-10"
+                class="space-y-6 rounded-3xl bg-ifosup-gray-50 p-6 sm:p-8 md:p-10"
             >
                 <div>
                     <h2
@@ -290,30 +292,30 @@ const user = computed(() => page.props.auth?.user ?? null);
             </section>
         </main>
 
-        <!-- Pied de page avec bulle organique navy en bas à gauche (style footer IFOSUP) -->
+        <!-- Pied de page avec bulle organique navy en bas à gauche -->
         <footer
-            class="relative mt-auto overflow-hidden border-t border-ifosup-gray-200 bg-white"
+            class="relative mt-auto overflow-hidden border-t border-ifosup-gray-200 bg-ifosup-navy text-white md:bg-white md:text-ifosup-navy"
         >
             <div
                 aria-hidden="true"
-                class="pointer-events-none absolute bottom-0 left-0 z-0 h-full w-full md:w-md"
+                class="pointer-events-none absolute inset-y-0 left-0 z-0 hidden md:block md:w-1/2 xl:w-3/5"
             >
                 <svg
-                    viewBox="0 0 500 180"
+                    viewBox="0 0 600 180"
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
                     class="h-full w-full"
                     preserveAspectRatio="none"
                 >
                     <path
-                        d="M0 24C95 -5 170 20 250 78C330 136 410 155 495 180H0V24Z"
+                        d="M0 18C150 -4 300 0 390 22C470 42 525 125 600 180H0V18Z"
                         fill="#1e2d55"
                     />
                 </svg>
             </div>
 
             <div
-                class="relative z-10 mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-6 py-10 md:flex-row md:items-end"
+                class="relative z-10 mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-8 sm:px-6 md:flex-row md:items-end md:py-10"
             >
                 <div class="space-y-2 text-white">
                     <img
@@ -325,23 +327,23 @@ const user = computed(() => page.props.auth?.user ?? null);
                 </div>
 
                 <div
-                    class="flex flex-wrap items-center gap-6 text-sm font-medium text-ifosup-navy"
+                    class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium text-white md:text-ifosup-navy"
                 >
                     <Link
                         href="/"
-                        class="hover:text-ifosup-turquoise-dark hover:underline"
+                        class="hover:text-ifosup-turquoise hover:underline md:hover:text-ifosup-turquoise-dark"
                     >
                         Accueil
                     </Link>
                     <Link
                         href="/a-propos"
-                        class="font-bold text-ifosup-turquoise-dark hover:underline"
+                        class="hover:text-ifosup-turquoise hover:underline md:hover:text-ifosup-turquoise-dark"
                     >
                         À propos
                     </Link>
                     <Link
                         href="/mentions-legales"
-                        class="hover:text-ifosup-turquoise-dark hover:underline"
+                        class="hover:text-ifosup-turquoise hover:underline md:hover:text-ifosup-turquoise-dark"
                     >
                         Mentions légales
                     </Link>
