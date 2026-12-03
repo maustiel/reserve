@@ -1,8 +1,14 @@
 <script setup lang="ts">
-import { Link } from '@inertiajs/vue3';
-import { BookOpen, FolderGit2, LayoutGrid } from '@lucide/vue';
-import AppLogo from '@/components/AppLogo.vue';
-import NavFooter from '@/components/NavFooter.vue';
+import { Link, usePage } from '@inertiajs/vue3';
+import {
+    ClipboardCheck,
+    FileText,
+    Home,
+    LayoutGrid,
+    Package,
+    RotateCcw,
+} from '@lucide/vue';
+import { computed } from 'vue';
 import NavMain from '@/components/NavMain.vue';
 import NavUser from '@/components/NavUser.vue';
 import {
@@ -14,29 +20,65 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
-import { dashboard } from '@/routes';
-import type { NavItem } from '@/types';
+import { type NavItem } from '@/types';
+import AppLogo from './AppLogo.vue';
 
-const mainNavItems: NavItem[] = [
-    {
-        title: 'Dashboard',
-        href: dashboard(),
-        icon: LayoutGrid,
-    },
-];
+interface AuthUser {
+    name: string;
+    role?: string;
+}
 
-const footerNavItems: NavItem[] = [
-    {
-        title: 'Repository',
-        href: 'https://github.com/laravel/vue-starter-kit',
-        icon: FolderGit2,
-    },
-    {
-        title: 'Documentation',
-        href: 'https://laravel.com/docs/starter-kits#vue',
-        icon: BookOpen,
-    },
-];
+const page = usePage<{ auth?: { user?: AuthUser | null } }>();
+const isManager = computed(() => page.props.auth?.user?.role === 'manager');
+
+const homeHref = computed(() =>
+    isManager.value ? '/manager/dashboard' : '/borrower/catalog',
+);
+
+const mainNavItems = computed<NavItem[]>(() => {
+    if (isManager.value) {
+        return [
+            {
+                title: 'Tableau de bord',
+                href: '/manager/dashboard',
+                icon: LayoutGrid,
+            },
+            {
+                title: 'Inventaire',
+                href: '/manager/equipment',
+                icon: Package,
+            },
+            {
+                title: 'Remises',
+                href: '/manager/handovers',
+                icon: ClipboardCheck,
+            },
+            {
+                title: 'Retours',
+                href: '/manager/returns',
+                icon: RotateCcw,
+            },
+            {
+                title: 'Fiches de prêt',
+                href: '/manager/loans',
+                icon: FileText,
+            },
+        ];
+    }
+
+    return [
+        {
+            title: 'Catalogue',
+            href: '/borrower/catalog',
+            icon: Package,
+        },
+        {
+            title: 'Mes prêts',
+            href: '/borrower/loans',
+            icon: FileText,
+        },
+    ];
+});
 </script>
 
 <template>
@@ -45,7 +87,7 @@ const footerNavItems: NavItem[] = [
             <SidebarMenu>
                 <SidebarMenuItem>
                     <SidebarMenuButton size="lg" as-child>
-                        <Link :href="dashboard()">
+                        <Link :href="homeHref">
                             <AppLogo />
                         </Link>
                     </SidebarMenuButton>
@@ -58,7 +100,16 @@ const footerNavItems: NavItem[] = [
         </SidebarContent>
 
         <SidebarFooter>
-            <NavFooter :items="footerNavItems" />
+            <SidebarMenu>
+                <SidebarMenuItem>
+                    <SidebarMenuButton as-child>
+                        <Link href="/">
+                            <Home />
+                            <span>Retour au site</span>
+                        </Link>
+                    </SidebarMenuButton>
+                </SidebarMenuItem>
+            </SidebarMenu>
             <NavUser />
         </SidebarFooter>
     </Sidebar>
