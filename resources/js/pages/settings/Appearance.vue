@@ -8,7 +8,7 @@ defineOptions({
     layout: {
         breadcrumbs: [
             {
-                title: 'Appearance settings',
+                title: "Paramètres de l'apparence",
                 href: edit(),
             },
         ],
@@ -17,15 +17,15 @@ defineOptions({
 </script>
 
 <template>
-    <Head title="Appearance settings" />
+    <Head title="Paramètres de l'apparence" />
 
-    <h1 class="sr-only">Appearance settings</h1>
+    <h1 class="sr-only">Paramètres de l'apparence</h1>
 
     <div class="space-y-6">
         <Heading
             variant="small"
-            title="Appearance settings"
-            description="Update the appearance settings for your account"
+            title="Paramètres de l'apparence"
+            description="Modifiez l'apparence de votre application en choisissant un thème et une couleur d'accentuation."
         />
         <AppearanceTabs />
     </div>
