@@ -133,16 +133,16 @@ composer ci:check
 
 ## Répartition des fonctionnalités
 
-| Module / Fonctionnalité                                                              | Responsable   |
-| :----------------------------------------------------------------------------------- | :------------ |
+| Module / Fonctionnalité                                                              | Responsable    |
+| :----------------------------------------------------------------------------------- | :------------- |
 | **Socle, design IFOSUP & pages publiques** (Accueil, À propos, Mentions légales)     | Maurine & Sara |
 | **Tableau de bord responsable & prolongations** (`/manager/dashboard`)               | Maurine        |
 | **Gestion des comptes emprunteurs** (création, suppression sécurisée, historique)    | Maurine        |
 | **Remises de matériel & suivi emprunteur** (`/manager/handovers`, `/borrower/loans`) | Maurine        |
 | **Fiches de prêt imprimables** (responsable & emprunteur avec double constat)        | Maurine        |
-| **Gestion de l'inventaire & export CSV** (`/manager/equipment`, export)              | Sara          |
-| **Catalogue & demandes de prêt** (`/borrower/catalog`, règles métier)                | Sara          |
-| **Retours de matériel & constats photo** (`/manager/returns`)                        | Sara          |
+| **Gestion de l'inventaire & export CSV** (`/manager/equipment`, export)              | Sara           |
+| **Catalogue & demandes de prêt** (`/borrower/catalog`, règles métier)                | Sara           |
+| **Retours de matériel & constats photo** (`/manager/returns`)                        | Sara           |
 
 ---
 
