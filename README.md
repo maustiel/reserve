@@ -10,7 +10,8 @@ Elle permet aux **emprunteurs** (étudiants et membres du personnel) de consulte
 
 - **Back-end :** PHP 8.3+, Laravel 13, Inertia.js (Laravel v3), Laravel Fortify
 - **Front-end :** Vue 3 (`<script setup lang="ts">`), Inertia.js, TypeScript, Tailwind CSS, Lucide Icons
-- **Base de données :** SQLite (avec contrainte empêchant deux prêts ouverts simultanés sur un même appareil)
+- **Base de données :** SQLite en local / Turso (libSQL) en production
+- **Stockage des photos :** disque `public` en local / Backblaze B2 (S3) en production
 - **Qualité & tests :** Vite+ (`vp check`, `vue-tsc`), Laravel Pint, Larastan (PHPStan), Pest 5
 
 ---
@@ -65,16 +66,40 @@ Elle permet aux **emprunteurs** (étudiants et membres du personnel) de consulte
 ### Étapes d'installation
 
 1. **Cloner le dépôt et installer les dépendances :**
+
     ```bash
-    git clone https://github.com/maustiel/reserve
+    git clone [https://github.com/maustiel/reserve](https://github.com/maustiel/reserve)
     cd reserve
     composer install
     npm install
     ```
 
+2. **Configurer l'environnement et la base de données SQLite :**
+
+    ```bash
+    cp .env.example .env
+    php artisan key:generate
+    php -r "file_exists('database/database.sqlite') || touch('database/database.sqlite');"
+    php artisan migrate --seed
+    ```
+
+3. **Créer le lien symbolique pour l'affichage des photos de constats :**
+
+    ```bash
+    php artisan storage:link
+    ```
+
+4. **Démarrer les serveurs de développement :**
+    ```bash
+    composer run dev
+    ```
+    _(Ou séparément `php artisan serve` et `npm run dev`.)_
+
+---
+
 ## Accès en ligne & comptes de démonstration
 
-- **Adresse de l'application :** https://reserve-1-lpz7.onrender.com/
+- **Adresse de l'application :** https://reserve-1-lpz7.onrender.com
   _(Note : sur l'offre gratuite Render, le service se met en veille après 15 minutes d'inactivité ; le premier chargement peut prendre environ 1 minute.)_
 
 ### Comptes de démonstration (`DatabaseSeeder`)
@@ -89,3 +114,41 @@ Mot de passe commun à tous les comptes : `password`
 | **Emprunteur (`staff`)**    | Jonas Mertens | `jonas.mertens@ifosup.be` | Enseignant                                        |
 
 L'inventaire initial contient 12 appareils répartis sur 6 catégories (**Portable**, **Caméra**, **Trépied**, **Arduino**, **Micro**, **Projecteur**).
+
+---
+
+## Qualité de code et tests
+
+Avant chaque commit ou merge, exécutez la suite complète de vérification :
+
+```bash
+# Formatage automatique PHP
+composer lint
+
+# Vérification complète (formatage front, TypeScript, Pint, PHPStan, Pest)
+composer ci:check
+```
+
+---
+
+## Répartition des fonctionnalités
+
+| Module / Fonctionnalité                                                              | Responsable   |
+| :----------------------------------------------------------------------------------- | :------------ |
+| **Socle, design IFOSUP & pages publiques** (Accueil, À propos, Mentions légales)     | Maurine & Sara |
+| **Tableau de bord responsable & prolongations** (`/manager/dashboard`)               | Maurine        |
+| **Gestion des comptes emprunteurs** (création, suppression sécurisée, historique)    | Maurine        |
+| **Remises de matériel & suivi emprunteur** (`/manager/handovers`, `/borrower/loans`) | Maurine        |
+| **Fiches de prêt imprimables** (responsable & emprunteur avec double constat)        | Maurine        |
+| **Gestion de l'inventaire & export CSV** (`/manager/equipment`, export)              | Sara          |
+| **Catalogue & demandes de prêt** (`/borrower/catalog`, règles métier)                | Sara          |
+| **Retours de matériel & constats photo** (`/manager/returns`)                        | Sara          |
+
+---
+
+## Équipe & contexte pédagogique
+
+Projet réalisé dans le cadre de la formation à l'**IFOSUP Wavre** en webdevelopper.
+
+- **Développement :** Maurine & Sara
+- **Référent matériel (Local A.04) :** Luc Vandamme
