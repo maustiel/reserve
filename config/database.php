@@ -43,7 +43,16 @@ return [
             'synchronous' => null,
             'transaction_mode' => 'DEFERRED',
         ],
-
+        // La base en ligne, chez Turso. En local, on reste sur SQLite.
+        'turso' => [
+            'driver' => 'turso',
+            'db_url' => str_replace('libsql://', 'https://', (string) env('TURSO_DATABASE_URL')),
+            'access_token' => env('TURSO_AUTH_TOKEN'),
+            'db_replica' => null,
+            'prefix' => '',
+            'foreign_key_constraints' => true,
+            'sticky' => true,
+        ],
         'mysql' => [
             'driver' => 'mysql',
             'url' => env('DB_URL'),
