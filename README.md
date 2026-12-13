@@ -71,3 +71,21 @@ Elle permet aux **emprunteurs** (étudiants et membres du personnel) de consulte
     composer install
     npm install
     ```
+
+## Accès en ligne & comptes de démonstration
+
+- **Adresse de l'application :** https://reserve-1-lpz7.onrender.com/
+  _(Note : sur l'offre gratuite Render, le service se met en veille après 15 minutes d'inactivité ; le premier chargement peut prendre environ 1 minute.)_
+
+### Comptes de démonstration (`DatabaseSeeder`)
+
+Mot de passe commun à tous les comptes : `password`
+
+| Rôle                        | Nom           | E-mail                    | Qualité / Service                                 |
+| :-------------------------- | :------------ | :------------------------ | :------------------------------------------------ |
+| **Responsable (`manager`)** | Luc Vandamme  | `luc.vandamme@ifosup.be`  | Réserve matériel (Local A.04)                     |
+| **Emprunteur (`student`)**  | Manon Lejeune | `manon.lejeune@ifosup.be` | BES Webdev 2e                                     |
+| **Emprunteur (`student`)**  | Mamadou Sow   | `mamadou.sow@ifosup.be`   | BES Webdev 2e (prêt actif `2026-088` sur `PC-07`) |
+| **Emprunteur (`staff`)**    | Jonas Mertens | `jonas.mertens@ifosup.be` | Enseignant                                        |
+
+L'inventaire initial contient 12 appareils répartis sur 6 catégories (**Portable**, **Caméra**, **Trépied**, **Arduino**, **Micro**, **Projecteur**).
