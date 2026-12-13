@@ -15,6 +15,7 @@ use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -115,5 +116,18 @@ Route::middleware(['auth', 'role:manager'])->prefix('manager')->name('manager.')
     Route::get('/loans', [LoanSheetController::class, 'index'])->name('loans.index');
     Route::get('/loans/{loan}/sheet', [LoanSheetController::class, 'show'])->name('loans.sheet');
 });
+
+// En ligne, l'application renvoie elle-même les fichiers du disque public, à l'adresse /fichiers/...
+// Elle cherche d'abord parmi les fichiers livrés avec le code (ceux du seeder), puis dans le bucket.
+Route::get('fichiers/{path}', function (string $path) {
+    abort_if(str_contains($path, '..'), 404);
+
+    $shipped = Storage::build(['driver' => 'local', 'root' => storage_path('app/public')]);
+    $disk = $shipped->exists($path) ? $shipped : Storage::disk('public');
+
+    abort_unless($disk->exists($path), 404);
+
+    return $disk->response($path, null, ['Cache-Control' => 'public, max-age=86400']);
+})->where('path', '.*')->name('files.show');
 
 require __DIR__.'/settings.php';
